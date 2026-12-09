@@ -4,9 +4,9 @@ This project builds a 64-bit Kali rolling Live ISO using Kali's upstream XFCE Li
 
 ## Build
 
-Commit this project's contents, including its hidden `.github` directory, to a GitHub repository. Under Actions, run **Build Kali Live USB ISO**. On success, download and unpack the **kali-live-usb-amd64** artifact. It contains the ISO, SHA-256 checksum, and installed package list.
+In IndianSeclist, pushes that change the ISO files on the `kali-live-usb` branch trigger **Build Kali Live USB ISO**. On success, download and unpack the **kali-live-usb-amd64** artifact. It contains the ISO, SHA-256 checksum, and installed package list. On Android, allow space for both the downloaded ZIP and the extracted ISO. If you keep both, expect to need roughly twice the ISO's size.
 
-Alternatively, on a Debian-family host with rootful Docker access and space for a full live-build tree, run `./build.sh`. With `xorriso` and `squashfs-tools` installed, run `./verify-image.sh` to inspect the output in `dist/`. The recipe pins Kali's build configuration revision and uses the current rolling package repository.
+Alternatively, on a Debian-family host with rootful Docker access and space for a full live-build tree, run `./build.sh`. Kali's build container supplies the live-build tools. The script stages the ISO and checksum in `dist/`. With `xorriso` and `squashfs-tools` installed on the host, run `./verify-image.sh` to inspect the image and create the installed package list. The recipe pins Kali's build configuration revision and uses the current rolling package repository.
 
 ## Boot and enable standard persistence
 

@@ -20,8 +20,13 @@ while IFS= read -r package; do
         exit 1
     }
 done < "$project_dir/profile/package-lists/audit.list.chroot"
-for package in kali-linux-core kali-desktop-xfce kali-desktop-live kali-linux-firmware; do
-    grep -Fxq -- "$package" packages.txt
+for package in kali-linux-core kali-desktop-xfce kali-desktop-live \
+    linux-headers-amd64 kali-linux-firmware firmware-atheros firmware-ath9k-htc \
+    firmware-iwlwifi firmware-mediatek firmware-realtek; do
+    grep -Fxq -- "$package" packages.txt || {
+        printf 'Missing base or hardware package: %s\n' "$package" >&2
+        exit 1
+    }
 done
 if grep -Ex 'kali-linux-default|kali-tools-wireless|kali-tools-passwords|hcxdumptool|wireshark|wireshark-qt|tshark' packages.txt; then
     printf 'Unexpected package in live image\n' >&2
@@ -30,3 +35,5 @@ fi
 unsquashfs -ll "$work_dir/live.squashfs" usr/share/wordlists/rockyou.txt usr/local/bin/kali-usb-check > "$work_dir/files.txt"
 grep -q '/usr/share/wordlists/rockyou.txt$' "$work_dir/files.txt"
 grep -q '/usr/local/bin/kali-usb-check$' "$work_dir/files.txt"
+unsquashfs -cat "$work_dir/live.squashfs" etc/systemd/zram-generator.conf > "$work_dir/zram.conf"
+cmp "$project_dir/profile/includes.chroot/etc/systemd/zram-generator.conf" "$work_dir/zram.conf"
