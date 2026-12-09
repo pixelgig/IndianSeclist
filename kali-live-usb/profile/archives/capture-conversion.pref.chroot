@@ -1,0 +1,3 @@
+Package: hcxdumptool
+Pin: version *
+Pin-Priority: -1

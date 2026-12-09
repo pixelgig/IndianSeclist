@@ -1,0 +1,47 @@
+name: Build Kali Live USB ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [kali-live-usb]
+    paths:
+      - ".github/workflows/build-iso.yml"
+      - "kali-live-usb/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: kali-live-usb
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install image inspection utilities
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xorriso squashfs-tools
+      - name: Build ISO
+        run: ./build.sh
+      - name: Verify image
+        run: ./verify-image.sh
+      - name: Upload ISO and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: kali-live-usb-amd64
+          path: |
+            kali-live-usb/dist/kali-live-usb-amd64.iso
+            kali-live-usb/dist/SHA256SUMS
+            kali-live-usb/dist/packages.txt
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kali-build-log
+          path: kali-live-usb/dist/build.log
+          if-no-files-found: ignore

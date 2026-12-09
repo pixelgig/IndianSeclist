@@ -1,0 +1,25 @@
+Kali Live USB quick-start
+
+Boot the USB and choose Live system with USB persistence after creating
+a persistence partition. Use the normal Live entry for a temporary session.
+
+Open the XFCE network menu to connect to Wi-Fi. Use lsusb and iw dev to
+identify each adapter. In wavemon, choose the connected interface to see
+signal and link information.
+
+To open Kismet, start it from a terminal with sudo kismet. On this local
+machine, open http://localhost:2501 in Firefox and complete the first-run
+setup. Add the adapter you set aside for passive monitoring as a data
+source. Keep the other adapter in managed mode for normal connectivity.
+
+Run kali-usb-check to list devices, see persistence boot information, and
+perform a CPU-only Hashcat self-test with a built-in fixture. You can pass
+the mounted HDD path to also test writing to it.
+
+The base wordlist is /usr/share/wordlists/rockyou.txt. Keep your own
+UTF-8 candidate lists, saved captures, hashes and reports on the HDD.
+The hcxpcapngtool utility is available for converting existing captures.
+
+Use sudo apt update when online and sudo apt install PACKAGE to install
+software. Use the persistence boot entry to keep those installations.
+To move to a newer kernel, rebuild and replace the live image.

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+if [ -f /usr/share/wordlists/rockyou.txt.gz ]; then
+    gzip -dkf /usr/share/wordlists/rockyou.txt.gz
+fi
+test -s /usr/share/wordlists/rockyou.txt

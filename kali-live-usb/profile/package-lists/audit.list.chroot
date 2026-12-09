@@ -1,0 +1,17 @@
+network-manager
+network-manager-applet
+firefox-esr
+kismet-core
+kismet-capture-linux-wifi
+wavemon
+iw
+rfkill
+usbutils
+hcxtools
+hashcat
+john
+crunch
+pocl-opencl-icd
+clinfo
+wordlists
+systemd-zram-generator

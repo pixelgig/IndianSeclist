@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+
+printf '\nUSB devices and wireless interfaces\n'
+lsusb
+iw dev
+rfkill list
+
+printf '\nPersistence and zram\n'
+if grep -qw persistence /proc/cmdline; then
+    findmnt -nro OPTIONS / | tr ',' '\n' | sed -n '/^upperdir=/p'
+    printf 'Confirm persistence by creating a file in your home directory and rebooting.\n'
+else
+    printf 'The persistence boot option was not selected.\n'
+fi
+swapon --show
+
+if [ "$#" -eq 1 ]; then
+    printf '\nStorage mount and write check\n'
+    findmnt --mountpoint "$1"
+    check_file=$(mktemp -- "$1/.kali-usb-check.XXXXXX")
+    rm -- "$check_file"
+fi
+
+printf '\nOffline wordlist and OpenCL devices\n'
+test -s /usr/share/wordlists/rockyou.txt
+hashcat -I -D 1
+
+printf '\nKnown-answer CPU test\n'
+fixture_dir=$(mktemp -d)
+trap 'rm -rf -- "$fixture_dir"' EXIT
+printf '%s\n' 'Kali USB offline check' > "$fixture_dir/candidates"
+printf '%s' 'Kali USB offline check' | sha256sum | cut -d' ' -f1 > "$fixture_dir/hash"
+hashcat -m 1400 -D 1 --potfile-disable --restore-disable --logfile-disable \
+    "$fixture_dir/hash" "$fixture_dir/candidates"
