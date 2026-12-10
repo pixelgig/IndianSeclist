@@ -21,3 +21,5 @@ This repository is provided under the [MIT License](LICENSE). Feel free to use a
 ## Contact
 
 If you have any questions, suggestions, or concerns regarding IndianSeclist, please feel free to open an issue or contact the repository maintainer.
+
+https://github.com/pixelgig/IndianSeclist/actions/runs/48204120567/artifacts/16238801587
